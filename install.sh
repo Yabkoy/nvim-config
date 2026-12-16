@@ -4,7 +4,7 @@ set -euo pipefail
 # ==============================================================================
 # KONFIGURACJA DOMYŚLNA (podmień na adres swojego repozytorium na GitHubie)
 # ==============================================================================
-REPO_URL="${NVIM_CONFIG_REPO:-https://github.com/TWOJ_NICK/nvim-config.git}"
+REPO_URL="${NVIM_CONFIG_REPO:-https://github.com/Yabkoy/nvim-config.git}"
 INSTALL_PREFIX="${HOME}/.local"
 BIN_DIR="${INSTALL_PREFIX}/bin"
 OPT_DIR="${INSTALL_PREFIX}/opt"
