@@ -1,6 +1,18 @@
 -- ============================================================================
 -- 1. KLAWISZ LEADER (musi być ustawiony przed wtyczkami i skrótami)
 -- ============================================================================
+-- Wykrywanie prostego terminala (PuTTY, TTY, brak True Color lub znacznik z install.sh)
+local term = vim.env.TERM or ''
+local colorterm = vim.env.COLORTERM or ''
+local has_truecolor = (colorterm == 'truecolor' or colorterm == '24bit')
+local marker_simple = vim.fn.filereadable(vim.fn.stdpath('config') .. '/.simple-terminal') == 1
+local is_simple_term = vim.env.NVIM_SIMPLE_TERM == '1'
+  or marker_simple
+  or term:match('^putty') ~= nil
+  or term == 'dumb'
+  or term == 'vt100'
+  or term == 'linux'
+
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
@@ -24,7 +36,7 @@ vim.o.ignorecase = true      -- ignoruj wielkość liter przy szukaniu
 vim.o.smartcase = true       -- ...chyba że wpiszesz wielką literę
 
 -- Wygląd i ergonomia
-vim.o.termguicolors = true   -- kolory 24-bitowe (True Color)
+vim.o.termguicolors = has_truecolor or not is_simple_term
 vim.o.background = 'dark'
 vim.o.signcolumn = 'yes'     -- stały margines na ikony błędów (brak skakania tekstu)
 vim.o.cursorline = true      -- podświetlenie bieżącej linii
@@ -32,7 +44,7 @@ vim.o.scrolloff = 8          -- min. 8 linii marginesu przy przewijaniu
 vim.o.splitright = true      -- nowe pionowe podziały otwierają się po prawej
 vim.o.splitbelow = true      -- nowe poziome podziały otwierają się na dole
 vim.o.updatetime = 250       -- szybsza reakcja diagnostyki i podświetleń
-vim.o.winborder = 'rounded'  -- zaokrąglone ramki dla wszystkich okien pływających
+vim.o.winborder = is_simple_term and 'single' or 'rounded'
 
 -- ============================================================================
 -- 3. WTYCZKI (wbudowany menedżer vim.pack z Neovim 0.12)
@@ -66,16 +78,20 @@ vim.pack.add({
 -- ============================================================================
 require('gruvbox').setup({
   contrast = '', -- 'hard', 'soft' lub '' (medium)
-  transparent_mode = true,
+  transparent_mode = not is_simple_term,
 })
 vim.cmd.colorscheme('gruvbox')
 
 -- Wyraźna ramka dla okien pływających (K, błędy)
-vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#a89984', bg = 'NONE' })
+if not is_simple_term then
+  vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#a89984', bg = 'NONE' })
+end
 
 -- ============================================================================
 -- 5. PODPOWIADANIE KODU (blink.cmp)
 -- ============================================================================
+local border_style = is_simple_term and 'single' or 'rounded'
+
 require('blink.cmp').setup({
   keymap = { preset = 'super-tab' }, -- Tab akceptuje podpowiedź; zmień na 'enter' jeśli wolisz Enter
   appearance = {
@@ -97,6 +113,7 @@ require('blink.cmp').setup({
     default = { 'lsp', 'path', 'snippets', 'buffer' },
   },
 })
+
 
 -- ============================================================================
 -- 6. DIAGNOSTYKA (błędy i ostrzeżenia)
