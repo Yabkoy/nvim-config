@@ -7,7 +7,7 @@ Minimalistyczna, przenośna konfiguracja Neovima 0.12 z natywnym LSP (`clangd`),
 Automatyczne wykrywanie systemu, architektury i terminala:
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh](https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh) | bash
+curl -fsSL "https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh" | bash
 ```
 
 Po instalacji uruchom `nvim` — wbudowany menedżer `vim.pack` zapyta o pobranie wtyczek (zatwierdź klawiszem `a`, a następnie zrestartuj edytor).
@@ -18,16 +18,16 @@ Flagi przekazuje się po `-s --`:
 
 ```bash
 # WSL + Windows Terminal
-curl -fsSL [https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh](https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh) | bash -s -- --os wsl --terminal wt
+curl -fsSL "https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh" | bash -s -- --os wsl --terminal wt
 
 # macOS + iTerm2 (Apple Silicon)
-curl -fsSL [https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh](https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh) | bash -s -- --os macos --arch arm64 --terminal iterm2
+curl -fsSL "https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh" | bash -s -- --os macos --arch arm64 --terminal iterm2
 
 # Zdalny serwer SSH / PuTTY (bez instalacji czcionek, bezpieczne kolory)
-curl -fsSL [https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh](https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh) | bash -s -- --os linux --terminal putty
+curl -fsSL "https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh" | bash -s -- --os linux --terminal putty
 
 # Desktop Linux bez pobierania czcionki
-curl -fsSL [https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh](https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh) | bash -s -- --os linux --no-fonts
+curl -fsSL "https://raw.githubusercontent.com/Yabkoy/nvim-config/main/install.sh" | bash -s -- --os linux --no-fonts
 ```
 
 | Flaga | Wartości | Działanie |
